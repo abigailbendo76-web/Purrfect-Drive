@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Forgot Password</h2>
+    <p>Please enter your email address to reset your password.</p>
+
+    <input type="email" id="email" placeholder="Enter your email"><br>
+    <button onclick="resetPassword()">Submit</button>
+
+    <div class="message" id="resetMessage"></div>
+
+    <p><a href="login.html">⬅ Back to Login</a></p>
+  </div>
+
+  <script>
+    function resetPassword() {
+      let email = document.getElementById("email").value;
+      let resetMessage = document.getElementById("resetMessage");
+
+      if (email.trim() === "") {
+        resetMessage.style.color = "red";
+        resetMessage.innerHTML = "❌ Please enter your email.";
+      } else {
+        resetMessage.style.color = "green";
+        resetMessage.innerHTML = "✅ A reset link has been sent to " + email;
+      }
+    }
+  </script>
+
+</body>
+</html>
